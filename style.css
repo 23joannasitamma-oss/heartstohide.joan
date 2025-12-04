@@ -1,0 +1,298 @@
+/* Variabel Warna: Pastel dan Soft */
+:root {
+    --primary-color: #FF69B4; /* Deep Pink (Aksen Utama) */
+    --secondary-color: #F8F8FF; /* Ghost White (Background Konten) */
+    --background-light: #E0E0FF; /* Lavender Blush (Background Utama) */
+    --text-dark: #4B0082; /* Indigo (Teks Utama) */
+    --text-muted: #8A2BE2; /* Blue Violet (Teks Muted) */
+    --accent-soft: #DDA0DD; /* Plum (Aksen Soft) */
+}
+
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: var(--background-light);
+    color: var(--text-dark);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+    transition: padding-bottom 0.3s;
+}
+
+a {
+    color: var(--text-dark);
+    text-decoration: none;
+}
+
+/* Navigasi */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--secondary-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 40px; 
+    margin-right: 10px;
+}
+
+.logo h1 {
+    font-size: 1.5em;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links a {
+    font-weight: 600;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    padding-bottom: 5px;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* Button & CTA Style */
+.chart-btn, .buy-btn, .cta-btn {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px; /* Bentuk lebih soft */
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.chart-btn:hover, .buy-btn:hover, .cta-btn:hover {
+    background-color: #e65a9e; /* Pink lebih gelap saat hover */
+    transform: scale(1.05);
+}
+
+.nav-icons {
+    display: none; /* Sembunyikan di desktop */
+    gap: 20px;
+}
+
+/* Hero Section */
+.hero {
+    background: url('images/hero-bg.jpg') no-repeat center center/cover;
+    height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.4); /* Overlay terang untuk kesan aesthetic */
+}
+
+.hero-content {
+    z-index: 10;
+    max-width: 90%;
+}
+
+.hero-content h2 {
+    font-size: 4em;
+    margin-bottom: 15px;
+    color: var(--text-dark);
+    text-shadow: 1px 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+.hero-content p {
+    font-size: 1.3em;
+    margin-bottom: 40px;
+    color: var(--text-muted);
+}
+
+/* Sections Umum */
+.section {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.8em;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* About Section */
+.about-content {
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: left;
+    background-color: var(--secondary-color);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid var(--accent-soft);
+}
+
+.about-content ul li i {
+    color: var(--primary-color);
+    margin-right: 10px;
+}
+
+/* Product Section */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background-color: var(--secondary-color);
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(255, 105, 180, 0.4);
+}
+
+.product-card img {
+    width: 100%;
+    height: 350px; /* Lebih tinggi untuk photocard */
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 3px solid var(--accent-soft); /* Border unik untuk photocard */
+}
+
+.product-card h3 {
+    color: var(--text-dark);
+    margin-bottom: 10px;
+}
+
+.product-card .price {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+/* Q&A Section (Accordion Styling) */
+.qna-item {
+    background-color: var(--secondary-color);
+    border: 1px solid var(--accent-soft);
+}
+
+.qna-item .question {
+    color: var(--text-dark);
+}
+
+/* Footer */
+footer {
+    background-color: var(--accent-soft);
+    color: white;
+    text-align: center;
+    padding: 35px 5%;
+}
+
+.social-icons a {
+    color: white;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--primary-color); 
+    transform: scale(1.2);
+}
+
+/* Button Buy Now Mobile (Fixed Bottom) */
+.mobile-buy-now-btn {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 18px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1.3em;
+    font-weight: bold;
+    z-index: 999;
+    display: none; 
+    box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.3);
+    animation: pulse 1.5s infinite; 
+}
+
+/* --- ANIMASI KEYFRAMES --- */
+@keyframes pulse {
+    0% { box-shadow: 0 -5px 20px rgba(255, 105, 180, 0.4); }
+    70% { box-shadow: 0 -5px 20px 10px rgba(255, 105, 180, 0); }
+    100% { box-shadow: 0 -5px 20px rgba(255, 105, 180, 0.4); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* --- Media Queries (Responsiveness) --- */
+@media (max-width: 850px) {
+    /* Menu Mobile Logic */
+    .nav-links { display: none; flex-direction: column; width: 100%; position: absolute; top: 70px; left: 0; background-color: var(--secondary-color); }
+    .nav-links.active { display: flex; }
+    .nav-icons { display: flex; }
+    .chart-btn { display: none; }
+    
+    .hero { height: 60vh; }
+    .hero-content h2 { font-size: 2.5em; }
+
+    /* Buy Now Mobile Button */
+    .mobile-buy-now-btn { display: flex; justify-content: center; align-items: center; }
+
+    body { padding-bottom: 60px; }
+}
